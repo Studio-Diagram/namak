@@ -22,18 +22,18 @@ class LoginView(View):
 
         username = rec_data.get('username')
         password = rec_data.get('password')
-        recaptcha_response_token = rec_data.get('recaptcha_response_token')
+        # recaptcha_response_token = rec_data.get('recaptcha_response_token')
 
-        recaptcha_verify_data = {
-            'secret': settings.RECAPTCHA_SECRET_KEY,
-            'response': recaptcha_response_token,
-        }
+        # recaptcha_verify_data = {
+        #     'secret': settings.RECAPTCHA_SECRET_KEY,
+        #     'response': recaptcha_response_token,
+        # }
 
-        recaptcha_request = requests.post('https://www.google.com/recaptcha/api/siteverify', data=recaptcha_verify_data)
-        recaptcha_request_json = recaptcha_request.json()
+        # recaptcha_request = requests.post('https://www.google.com/recaptcha/api/siteverify', data=recaptcha_verify_data)
+        # recaptcha_request_json = recaptcha_request.json()
 
-        if not recaptcha_request_json['success']:
-            return JsonResponse({"error_msg": CAPTCHA_INVALID}, status=401)
+        # if not recaptcha_request_json['success']:
+        #     return JsonResponse({"error_msg": CAPTCHA_INVALID}, status=401)
 
         try:
             user_obj = User.objects.get(phone=username)
